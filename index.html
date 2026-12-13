@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050807">
+<title>RELOAD BOT | GHOST SYSTEM</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --bg:#050807;
+ --panel:#0a110d;
+ --panel2:#0d1912;
+ --green:#00ff83;
+ --green2:#00b85c;
+ --text:#d7f7e4;
+ --muted:#719782;
+ --border:#17452d;
+ --red:#ff4d67;
+ --yellow:#ffd166;
+}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% -15%,#12351f 0%,transparent 55%),
+ var(--bg);
+ color:var(--text);
+ font-family:monospace;
+ min-height:100vh;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ opacity:.35;
+ background:repeating-linear-gradient(
+ transparent 0px,
+ transparent 3px,
+ rgba(0,255,120,.035) 4px
+ );
+}
+
+button,input{
+ font-family:inherit;
+}
+
+header{
+ padding:23px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#07120b,#030805);
+ border-bottom:1px solid var(--border);
+ box-shadow:0 5px 35px #002512;
+ position:relative;
+}
+
+.logo{
+ font-size:36px;
+ font-weight:900;
+ color:var(--green);
+ text-shadow:0 0 8px var(--green),0 0 25px #00a94f;
+ letter-spacing:4px;
+}
+
+header h1{
+ font-size:19px;
+ letter-spacing:4px;
+ margin:8px 0;
+}
+
+.sub{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.status{
+ display:inline-block;
+ margin-top:14px;
+ padding:7px 13px;
+ border:1px solid var(--border);
+ border-radius:20px;
+ font-size:11px;
+ color:var(--yellow);
+ background:#0b170f;
+}
+
+.status.active{
+ color:var(--green);
+ border-color:var(--green2);
+ box-shadow:0 0 13px #006b32;
+}
+
+.container{
+ width:100%;
+ max-width:1050px;
+ margin:auto;
+ padding:14px;
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:10px 0 20px;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.clock{
+ color:var(--green);
+}
+
+.panel{
+ background:linear-gradient(145deg,#0c1710,#070d09);
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:17px;
+ margin:15px 0;
+ box-shadow:0 5px 25px #0008, inset 0 0 20px #00ff8305;
+}
+
+.panel-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:17px;
+}
+
+h3{
+ margin:0;
+ color:var(--green);
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+.tag{
+ font-size:9px;
+ color:var(--muted);
+ border:1px solid var(--border);
+ padding:5px 8px;
+ border-radius:4px;
+}
+
+label{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin:12px 0 6px;
+}
+
+input{
+ width:100%;
+ padding:13px;
+ border-radius:5px;
+ border:1px solid var(--border);
+ background:#030805;
+ color:var(--green);
+ outline:none;
+ font-size:12px;
+}
+
+input:focus{
+ border-color:var(--green);
+ box-shadow:0 0 12px #00ff8333;
+}
+
+input::placeholder{
+ color:#466553;
+}
+
+button{
+ border:1px solid #087c42;
+ background:#092d19;
+ color:var(--green);
+ padding:12px 15px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:hover{
+ background:#0b4927;
+ box-shadow:0 0 15px #00ff8333;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+button.primary{
+ background:#087b3d;
+ color:white;
+ border-color:var(--green);
+ box-shadow:0 0 12px #00ff8333;
+}
+
+button.danger{
+ color:#ff7185;
+ border-color:#853344;
+ background:#260d14;
+}
+
+button.warning{
+ color:var(--yellow);
+ border-color:#76602c;
+ background:#211b0b;
+}
+
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:12px;
+}
+
+.controls button{
+ flex:1;
+ min-width:95px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+
+.stat{
+ padding:15px;
+ background:#030805;
+ border:1px solid var(--border);
+ border-radius:6px;
+ min-width:0;
+}
+
+.stat span{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+.stat strong{
+ display:block;
+ color:var(--green);
+ font-size:19px;
+ margin-top:10px;
+ overflow-wrap:anywhere;
+}
+
+.browser{
+ border:1px solid #168a4d;
+ border-radius:6px;
+ overflow:hidden;
+ background:#000;
+ box-shadow:0 0 20px #003e20;
+}
+
+.browserbar{
+ display:flex;
+ flex-wrap:wrap;
+ gap:5px;
+ padding:9px;
+ background:#0c1910;
+}
+
+.browserbar button{
+ padding:10px 12px;
+}
+
+.browserbar input{
+ flex:1;
+ min-width:120px;
+ margin:0;
+}
+
+iframe{
+ display:block;
+ width:100%;
+ height:480px;
+ border:0;
+ background:white;
+}
+
+.browser-info{
+ font-size:10px;
+ line-height:1.8;
+ color:var(--muted);
+}
+
+#logs{
+ background:#020503;
+ border:1px solid #153a25;
+ padding:12px;
+ height:190px;
+ overflow-y:auto;
+ font-size:11px;
+ line-height:1.9;
+ border-radius:5px;
+ overflow-wrap:anywhere;
+}
+
+.log-entry{
+ border-bottom:1px solid #ffffff08;
+ padding:3px 0;
+}
+
+.log-time{
+ color:#578b69;
+}
+
+.log-message{
+ color:var(--green);
+}
+
+.progress{
+ width:100%;
+ height:5px;
+ background:#142219;
+ margin:13px 0;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.progress-bar{
+ width:0%;
+ height:100%;
+ background:var(--green);
+ box-shadow:0 0 12px var(--green);
+ transition:width .3s;
+}
+
+.engine-info{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:var(--muted);
+ margin-top:12px;
+}
+
+.footer{
+ text-align:center;
+ padding:30px 10px;
+ color:#416d51;
+ font-size:10px;
+ letter-spacing:2px;
+ line-height:2;
+}
+
+.mini{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+.divider{
+ height:1px;
+ background:var(--border);
+ margin:15px 0;
+}
+
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .dashboard-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ align-items:start;
+ }
+ .panel{margin:0 0 15px}
+}
+
+@media(max-width:420px){
+ .logo{font-size:29px}
+ .panel{padding:13px}
+ .controls button{min-width:75px;padding:11px 8px}
+ iframe{height:390px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">[ HX ]</div>
+ <h1>RELOAD BOT</h1>
+ <div class="sub">GHOST SYSTEM // CONTROL CENTER</div>
+ <div class="status" id="systemStatus">
+  ● SYSTEM STANDBY
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="topbar">
+  <span>HEXWHISPER // OPERATOR PANEL</span>
+  <span class="clock" id="clock">00:00:00</span>
+ </div>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h3>01 // COMMAND CENTER</h3>
+   <span class="tag">DASHBOARD</span>
+  </div>
+
+  <div class="grid">
+   <div class="stat">
+    <span>ENGINE STATUS</span>
+    <strong id="engineStatus">IDLE</strong>
+   </div>
+
+   <div class="stat">
+    <span>RELOAD COUNT</span>
+    <strong id="reloadCount">0</strong>
+   </div>
+
+   <div class="stat">
+    <span>COUNTDOWN</span>
+    <strong id="countdown">--</strong>
+   </div>
+
+   <div class="stat">
+    <span>INTERVAL</span>
+    <strong id="intervalDisplay">30s</strong>
+   </div>
+  </div>
+ </section>
+
+ <div class="dashboard-grid">
+
+  <section class="panel">
+   <div class="panel-title">
+    <h3>02 // TARGET CONFIGURATION</h3>
+    <span class="tag">WEB</span>
+   </div>
+
+   <label>WEBSITE ADDRESS</label>
+   <input id="url" type="url"
+    placeholder="https://example.com">
+
+   <div class="controls">
+    <button class="primary" id="connectBtn">CONNECT</button>
+    <button id="chromeBtn">OPEN EXTERNAL</button>
+   </div>
+
+   <div class="divider"></div>
+
+   <div class="mini">
+    CONNECTION STATUS:
+    <span id="connectionStatus">NOT CONNECTED</span>
+   </div>
+  </section>
+
+  <section class="panel">
+   <div class="panel-title">
+    <h3>03 // RELOAD ENGINE</h3>
+    <span class="tag">ENGINE V2</span>
+   </div>
+
+   <label>RELOAD INTERVAL (SECONDS)</label>
+   <input id="seconds" type="number"
+    min="30" max="86400" value="30">
+
+   <div class="controls">
+    <button class="primary" id="startBtn">START</button>
+    <button class="warning" id="pauseBtn">PAUSE</button>
+    <button class="danger" id="stopBtn">STOP</button>
+   </div>
+
+   <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+   </div>
+
+   <div class="engine-info">
+    <span>ENGINE CYCLE</span>
+    <span id="cycleText">WAITING</span>
+   </div>
+
+   <p class="mini">
+    Automatic reload operates only while this page remains open.
+    Use only on websites where repeated reloads are permitted.
+   </p>
+  </section>
+
+ </div>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h3>04 // MINI BROWSER</h3>
+   <span class="tag">BROWSER STATION</span>
+  </div>
+
+  <div class="browser">
+   <div class="browserbar">
+    <button id="backBtn">◀</button>
+    <button id="forwardBtn">▶</button>
+    <button id="refreshBtn">↻</button>
+    <button id="homeBtn">⌂</button>
+    <input id="address" placeholder="Enter website address">
+    <button class="primary" id="goBtn">GO</button>
+   </div>
+
+   <iframe
+    id="frame"
+    title="Reload Bot Browser"
+    referrerpolicy="strict-origin-when-cross-origin">
+   </iframe>
+  </div>
+
+  <p class="browser-info" id="browserStatus">
+   AWAITING CONNECTION...
+  </p>
+
+  <p class="mini">
+   Some websites block iframe access. If a website does not load,
+   use OPEN EXTERNAL. This browser cannot bypass website security
+   or control protected login sessions.
+  </p>
+ </section>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h3>05 // SYSTEM MONITOR</h3>
+   <span class="tag">LIVE DATA</span>
+  </div>
+
+  <div class="grid">
+   <div class="stat">
+    <span>CURRENT WEBSITE</span>
+    <strong id="currentURL">NONE</strong>
+   </div>
+
+   <div class="stat">
+    <span>ENGINE MODE</span>
+    <strong id="engineMode">MANUAL</strong>
+   </div>
+
+   <div class="stat">
+    <span>SESSION RELOADS</span>
+    <strong id="sessionReloads">0</strong>
+   </div>
+
+   <div class="stat">
+    <span>PAGE STATUS</span>
+    <strong id="pageStatus">READY</strong>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h3>06 // ACTIVITY TERMINAL</h3>
+   <span class="tag">SYSTEM LOGS</span>
+  </div>
+
+  <div id="logs" aria-live="polite"></div>
+
+  <div class="controls">
+   <button id="clearLogsBtn">CLEAR TERMINAL</button>
+   <button id="exportLogsBtn">EXPORT LOGS</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h3>07 // SYSTEM SETTINGS</h3>
+   <span class="tag">CONFIGURATION</span>
+  </div>
+
+  <div class="controls">
+   <button id="soundBtn">SOUND: OFF</button>
+   <button id="resetBtn">RESET COUNTERS</button>
+  </div>
+
+  <p class="mini">
+    Local dashboard settings. Background service and cloud
+    synchronization are not connected in this build.
+  </p>
+ </section>
+
+ <div class="footer">
+  RELOAD BOT V2.0 // GHOST SYSTEM<br>
+  CODE × CREATE × AUTOMATE × CHAOS<br>
+  POWERED BY HEXWHISPER
+ </div>
+
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let currentURL = "";
+let historyList = [];
+let historyIndex = -1;
+
+let timer = null;
+let running = false;
+let paused = false;
+
+let remaining = 0;
+let cycleLength = 30;
+let reloads = 0;
+let soundEnabled = false;
+let audioContext = null;
+
+function log(message){
+ const entry = document.createElement("div");
+ entry.className = "log-entry";
+
+ const time = document.createElement("span");
+ time.className = "log-time";
+ time.textContent =
+  "[" + new Date().toLocaleTimeString() + "] ";
+
+ const text = document.createElement("span");
+ text.className = "log-message";
+ text.textContent = message;
+
+ entry.append(time,text);
+ $("logs").appendChild(entry);
+
+ $("logs").scrollTop = $("logs").scrollHeight;
+
+ while($("logs").children.length > 150){
+  $("logs").removeChild($("logs").firstChild);
+ }
+}
+
+function cleanURL(value){
+ try{
+  let url = value.trim();
+
+  if(!url) return null;
+
+  if(!/^https?:\/\//i.test(url)){
+   url = "https://" + url;
+  }
+
+  const parsed = new URL(url);
+
+  if(!["http:","https:"].includes(parsed.protocol)){
+   return null;
+  }
+
+  return parsed.href;
+
+ }catch(error){
+  return null;
+ }
+}
+
+function updateStatus(text,active=false){
+ $("systemStatus").textContent = "● " + text;
+ $("systemStatus").classList.toggle("active",active);
+}
+
+function updateURLDisplay(){
+ if(!currentURL){
+  $("currentURL").textContent = "NONE";
+  return;
+ }
+
+ try{
+  $("currentURL").textContent =
+   new URL(currentURL).hostname;
+ }catch{
+  $("currentURL").textContent = "UNKNOWN";
+ }
+}
+
+function loadPage(url,save=true){
+ currentURL = url;
+
+ $("frame").src = url;
+ $("address").value = url;
+ $("url").value = url;
+
+ $("browserStatus").textContent =
+  "REQUEST SENT: " + url;
+
+ $("connectionStatus").textContent =
+  "REQUEST SENT";
+
+ $("pageStatus").textContent = "REQUESTED";
+
+ updateURLDisplay();
+
+ if(save){
+  historyList = historyList.slice(0,historyIndex+1);
+  historyList.push(url);
+  historyIndex = historyList.length-1;
+ }
+
+ log("Website navigation requested: " + url);
+}
+
+function connect(){
+ const url = cleanURL($("url").value);
+
+ if(!url){
+  alert("Enter a valid website address.");
+  return;
+ }
+
+ loadPage(url);
+}
+
+function navigate(){
+ const url = cleanURL($("address").value);
+
+ if(!url){
+  alert("Invalid website address.");
+  return;
+ }
+
+ loadPage(url);
+}
+
+function externalBrowser(){
+ if(!currentURL){
+  alert("Connect to a website first.");
+  return;
+ }
+
+ const opened = window.open(currentURL,"_blank");
+
+ if(opened){
+  log("External browser opened.");
+ }else{
+  log("Browser popup blocked.");
+ }
+}
+
+function reloadPage(){
+ if(!currentURL){
+  alert("Connect to a website first.");
+  return;
+ }
+
+ $("frame").src = currentURL;
+
+ reloads++;
+ $("reloadCount").textContent = reloads;
+ $("sessionReloads").textContent = reloads;
+
+ $("pageStatus").textContent = "RELOAD REQUESTED";
+
+ log("Manual reload requested.");
+}
+
+function goBack(){
+ if(historyIndex > 0){
+  historyIndex--;
+  loadPage(historyList[historyIndex],false);
+  log("Previous navigation requested.");
+ }
+}
+
+function goForward(){
+ if(historyIndex < historyList.length-1){
+  historyIndex++;
+  loadPage(historyList[historyIndex],false);
+  log("Forward navigation requested.");
+ }
+}
+
+function goHome(){
+ stopEngine();
+
+ currentURL = "";
+ historyList = [];
+ historyIndex = -1;
+
+ $("frame").src = "about:blank";
+ $("address").value = "";
+ $("url").value = "";
+
+ $("connectionStatus").textContent = "NOT CONNECTED";
+ $("browserStatus").textContent = "AWAITING CONNECTION...";
+ $("pageStatus").textContent = "READY";
+
+ updateURLDisplay();
+
+ log("Browser returned to home.");
+}
+
+function clearTimer(){
+ if(timer){
+  clearInterval(timer);
+  timer = null;
+ }
+}
+
+function updateCountdown(){
+ $("countdown").textContent = remaining + "s";
+
+ let progress = cycleLength > 0
+  ? ((cycleLength-remaining)/cycleLength)*100
+  : 0;
+
+ $("progressBar").style.width =
+  Math.max(0,Math.min(100,progress)) + "%";
+}
+
+function engineTick(){
+ if(!running || paused) return;
+
+ remaining--;
+
+ if(remaining <= 0){
+  reloadPage();
+  remaining = cycleLength;
+  $("cycleText").textContent = "NEW CYCLE";
+ }
+
+ updateCountdown();
+}
+
+function startEngine(){
+ if(!currentURL){
+  alert("Connect to a website first.");
+  return;
+ }
+
+ const seconds = Number($("seconds").value);
+
+ if(!Number.isInteger(seconds) ||
+    seconds < 30 ||
+    seconds > 86400){
+  alert("Choose an interval between 30 and 86400 seconds.");
+  return;
+ }
+
+ clearTimer();
+
+ cycleLength = seconds;
+ remaining = seconds;
+ running = true;
+ paused = false;
+
+ $("intervalDisplay").textContent = seconds + "s";
+ $("engineStatus").textContent = "RUNNING";
+ $("engineMode").textContent = "AUTOMATIC";
+ $("cycleText").textContent = "ACTIVE";
+
+ updateStatus("SYSTEM ACTIVE",true);
+ updateCountdown();
+
+ timer = setInterval(engineTick,1000);
+
+ log("Reload engine started. Interval: " + seconds + " seconds.");
+}
+
+function pauseEngine(){
+ if(!running || paused) return;
+
+ paused = true;
+ clearTimer();
+
+ $("engineStatus").textContent = "PAUSED";
+ $("cycleText").textContent = "SUSPENDED";
+
+ updateStatus("SYSTEM PAUSED",false);
+
+ log("Engine paused. Countdown preserved.");
+}
+
+function stopEngine(){
+ clearTimer();
+
+ running = false;
+ paused = false;
+ remaining = 0;
+
+ $("countdown").textContent = "--";
+ $("progressBar").style.width = "0%";
+
+ $("engineStatus").textContent = "STOPPED";
+ $("engineMode").textContent = "MANUAL";
+ $("cycleText").textContent = "STOPPED";
+
+ updateStatus("SYSTEM STANDBY",false);
+
+ log("Engine stopped.");
+}
+
+function clearLogs(){
+ $("logs").textContent = "";
+ log("Terminal cleared.");
+}
+
+function exportLogs(){
+ const content = [...$("logs").children]
+  .map(item => item.textContent)
+  .join("\n");
+
+ const blob = new Blob([content],{
+  type:"text/plain"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = "reload-bot-logs.txt";
+ link.click();
+
+ URL.revokeObjectURL(url);
+
+ log("Activity logs exported.");
+}
+
+function resetCounters(){
+ if(running){
+  alert("Stop the engine before resetting counters.");
+  return;
+ }
+
+ reloads = 0;
+
+ $("reloadCount").textContent = "0";
+ $("sessionReloads").textContent = "0";
+
+ log("Reload counters reset.");
+}
+
+function beep(){
+ if(!soundEnabled) return;
+
+ try{
+  const AudioCtx =
+   window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioCtx) return;
+
+  if(!audioContext){
+   audioContext = new AudioCtx();
+  }
+
+  const oscillator =
+   audioContext.createOscillator();
+
+  const gain = audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.frequency.value = 650;
+  gain.gain.value = 0.04;
+
+  oscillator.start();
+
+  oscillator.stop(audioContext.currentTime+0.12);
+
+ }catch(error){
+  console.log("Audio unavailable.");
+ }
+}
+
+function toggleSound(){
+ soundEnabled = !soundEnabled;
+
+ $("soundBtn").textContent =
+  "SOUND: " + (soundEnabled ? "ON" : "OFF");
+
+ log("Sound " + (soundEnabled ? "enabled." : "disabled."));
+}
+
+function updateClock(){
+ $("clock").textContent =
+  new Date().toLocaleTimeString();
+}
+
+// BUTTON EVENTS
+
+$("connectBtn").addEventListener("click",connect);
+$("chromeBtn").addEventListener("click",externalBrowser);
+
+$("goBtn").addEventListener("click",navigate);
+$("backBtn").addEventListener("click",goBack);
+$("forwardBtn").addEventListener("click",goForward);
+$("refreshBtn").addEventListener("click",reloadPage);
+$("homeBtn").addEventListener("click",goHome);
+
+$("startBtn").addEventListener("click",startEngine);
+$("pauseBtn").addEventListener("click",pauseEngine);
+$("stopBtn").addEventListener("click",stopEngine);
+
+$("clearLogsBtn").addEventListener("click",clearLogs);
+$("exportLogsBtn").addEventListener("click",exportLogs);
+$("resetBtn").addEventListener("click",resetCounters);
+$("soundBtn").addEventListener("click",toggleSound);
+
+$("seconds").addEventListener("change",()=>{
+ const value = Number($("seconds").value);
+
+ if(Number.isInteger(value) && value >= 30 && value <= 86400){
+  $("intervalDisplay").textContent = value + "s";
+ }
+});
+
+$("address").addEventListener("keydown",event=>{
+ if(event.key === "Enter") navigate();
+});
+
+$("url").addEventListener("keydown",event=>{
+ if(event.key === "Enter") connect();
+});
+
+// BROWSER FRAME EVENTS
+
+$("frame").addEventListener("load",()=>{
+ if(currentURL){
+  $("pageStatus").textContent = "LOAD EVENT";
+  $("connectionStatus").textContent = "LOAD EVENT";
+  log("Browser frame load event received.");
+ }
+});
+
+// INITIALIZATION
+
+updateClock();
+setInterval(updateClock,1000);
+
+log("RELOAD BOT V2 initialized.");
+log("Ghost System control center ready.");
+log("Waiting for operator command.");
+
+</script>
+
+</body>
+  </html>
+  
